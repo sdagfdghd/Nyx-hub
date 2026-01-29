@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyx Hub - Premium Roblox Script</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1e26 0%, #2d2d3a 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .background::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 105, 180, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(135, 206, 250, 0.15) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-50px, -50px) rotate(180deg); }
+        }
+
+        /* Navigation */
+        nav {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(30, 30, 38, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 105, 180, 0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff69b4, #87ceeb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff69b4, #87ceeb);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff69b4, #87ceeb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(135, 206, 250, 0.5)); }
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #b8b8c7;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Pricing Cards */
+        .pricing-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 50px;
+            color: #fff;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background: rgba(45, 45, 58, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            border: 2px solid rgba(255, 105, 180, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 105, 180, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 105, 180, 0.6);
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.2);
+        }
+
+        .card.featured {
+            border-color: rgba(135, 206, 250, 0.6);
+            background: rgba(45, 45, 58, 0.8);
+        }
+
+        .card.featured .badge {
+            display: block;
+        }
+
+        .badge {
+            display: none;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff69b4, #87ceeb);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .plan-name {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #ff69b4;
+        }
+
+        .plan-price {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .plan-price span {
+            font-size: 20px;
+            color: #b8b8c7;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            color: #b8b8c7;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: #64ffb4;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #ff69b4, #87ceeb);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+        }
+
+        /* Features Section */
+        .features-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: rgba(45, 45, 58, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 105, 180, 0.2);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(135, 206, 250, 0.6);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #ff69b4;
+        }
+
+        .feature-desc {
+            color: #b8b8c7;
+            font-size: 14px;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            max-width: 900px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .faq-item {
+            background: rgba(45, 45, 58, 0.5);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 105, 180, 0.2);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 105, 180, 0.1);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+            padding: 0 20px;
+            color: #b8b8c7;
+        }
+
+        .faq-answer.active {
+            max-height: 300px;
+            padding: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(30, 30, 38, 0.8);
+            border-top: 2px solid rgba(255, 105, 180, 0.3);
+            margin-top: 80px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ff69b4;
+            transform: scale(1.2);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: rgba(45, 45, 58, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid rgba(255, 105, 180, 0.5);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #fff;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #ff69b4;
+            transform: rotate(90deg);
+        }
+
+        .modal h2 {
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+
+        .key-display {
+            background: rgba(30, 30, 38, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            color: #64ffb4;
+            text-align: center;
+            letter-spacing: 2px;
+            border: 1px solid rgba(100, 255, 180, 0.3);
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #64ffb4, #87ceeb);
+            border: none;
+            border-radius: 8px;
+            color: #1e1e26;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">💫 NYX HUB</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>NYX HUB</h1>
+        <p>The ultimate premium Roblox script hub with stunning Cotton Candy theme, advanced features, and unmatched performance.</p>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <h2 class="section-title">🔑 Choose Your Plan</h2>
+        <div class="pricing-cards">
+            <!-- Weekly Plan -->
+            <div class="card">
+                <div class="plan-name">Weekly Access</div>
+                <div class="plan-price">$2<span>/week</span></div>
+                <ul class="plan-features">
+                    <li>7 Days Access</li>
+                    <li>All Hub Features</li>
+                    <li>ESP & Aimbot</li>
+                    <li>Custom UI Theme</li>
+                    <li>Discord Support</li>
+                </ul>
+                <button class="buy-btn" onclick="purchaseKey('weekly', 2)">Purchase Now</button>
+            </div>
+
+            <!-- Monthly Plan -->
+            <div class="card featured">
+                <div class="badge">⭐ POPULAR</div>
+                <div class="plan-name">Monthly Access</div>
+                <div class="plan-price">$5<span>/month</span></div>
+                <ul class="plan-features">
+                    <li>30 Days Access</li>
+                    <li>All Hub Features</li>
+                    <li>ESP & Aimbot</li>
+                    <li>Custom UI Theme</li>
+                    <li>Priority Support</li>
+                    <li>Early Updates</li>
+                </ul>
+                <button class="buy-btn" onclick="purchaseKey('monthly', 5)">Purchase Now</button>
+            </div>
+
+            <!-- Lifetime Plan -->
+            <div class="card">
+                <div class="plan-name">Lifetime Access</div>
+                <div class="plan-price">$12<span>/forever</span></div>
+                <ul class="plan-features">
+                    <li>Lifetime Access</li>
+                    <li>All Hub Features</li>
+                    <li>ESP & Aimbot</li>
+                    <li>Custom UI Theme</li>
+                    <li>VIP Support</li>
+                    <li>Early Updates</li>
+                    <li>Custom Requests</li>
+                </ul>
+                <button class="buy-btn" onclick="purchaseKey('lifetime', 12)">Purchase Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <h2 class="section-title">✨ Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">👁️</div>
+                <div class="feature-title">Advanced ESP</div>
+                <div class="feature-desc">See all players through walls with boxes, names, distance, and health bars</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Aimbot</div>
+                <div class="feature-desc">Precise targeting with customizable FOV and smoothness settings</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏃</div>
+                <div class="feature-title">Movement</div>
+                <div class="feature-desc">Speed, fly, noclip, and infinite jump for ultimate mobility</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <div class="feature-title">Custom UI</div>
+                <div class="feature-desc">Beautiful Cotton Candy themed interface with smooth animations</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-icon">🔒</div>
+                <div class="feature-title">Secure</div>
+                <div class="feature-desc">Advanced key system with HWID protection and anti-leak measures</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <div class="feature-title">Regular Updates</div>
+                <div class="feature-desc">Constantly updated with new features and game support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <h2 class="section-title">❓ Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>How do I use my key?</span>
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                After purchase, you'll receive a unique key. Load the script in your executor, enter the key when prompted, and enjoy!
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>What executors are supported?</span>
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                Works with all major executors including Synapse X, Script-Ware, Krnl, Fluxus, and more.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Can I share my key?</span>
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                No, keys are HWID locked to your computer. Sharing will result in key revocation.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>What if my key doesn't work?</span>
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                Contact support on Discord with your purchase proof and we'll help you immediately.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Do you offer refunds?</span>
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                We offer refunds within 24 hours if the script has technical issues. No refunds for user error or bans.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>&copy; 2024 Nyx Hub. All rights reserved.</p>
+        <p>Join our Discord for support and updates!</p>
+        <div class="social-links">
+            <a href="https://discord.gg/YOUR_INVITE" target="_blank" title="Discord">💬</a>
+            <a href="https://youtube.com/@YOUR_CHANNEL" target="_blank" title="YouTube">▶️</a>
+            <a href="https://twitter.com/YOUR_TWITTER" target="_blank" title="Twitter">🐦</a>
+        </div>
+    </footer>
+
+    <!-- Purchase Modal -->
+    <div class="modal" id="purchaseModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2>🎉 Purchase Complete!</h2>
+            <p>Thank you for your purchase! Here is your access key:</p>
+            <div class="key-display" id="keyDisplay">NYX-2024-XXXX-XXXX</div>
+            <button class="copy-btn" onclick="copyKey()">📋 Copy Key</button>
+            <p style="margin-top: 20px; color: #b8b8c7; font-size: 14px;">
+                Save this key! You'll need it to access the hub.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // FAQ Toggle
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const arrow = element.querySelector('span:last-child');
+            
+            if (answer.classList.contains('active')) {
+                answer.classList.remove('active');
+                arrow.textContent = '▼';
+            } else {
+                // Close all other FAQs
+                document.querySelectorAll('.faq-answer').forEach(ans => {
+                    ans.classList.remove('active');
+                });
+                document.querySelectorAll('.faq-question span:last-child').forEach(arr => {
+                    arr.textContent = '▼';
+                });
+                
+                answer.classList.add('active');
+                arrow.textContent = '▲';
+            }
+        }
+
+        // Generate Random Key
+        function generateKey() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let key = 'NYX-2024-';
+            for (let i = 0; i < 8; i++) {
+                if (i === 4) key += '-';
+                key += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return key;
+        }
+
+        // Purchase Key (Demo - Replace with real payment)
+        function purchaseKey(plan, price) {
+            // TODO: Replace this with actual payment integration
+            // Options: Sellix, Shoppy, PayPal, Stripe, etc.
+            
+            // For demo purposes, we'll simulate a purchase
+            alert(`This is a demo! In production, this would:\n\n1. Process $${price} payment\n2. Generate a real key\n3. Add to database\n4. Send via email/Discord\n\nReplace this with Sellix/Shoppy integration!`);
+            
+            // Simulate successful purchase
+            const key = generateKey();
+            document.getElementById('keyDisplay').textContent = key;
+            document.getElementById('purchaseModal').style.display = 'flex';
+            
+            // TODO: Send key to your Pastebin/Database
+            console.log('Generated key:', key, 'for plan:', plan);
+        }
+
+        // Copy Key to Clipboard
+        function copyKey() {
+            const key = document.getElementById('keyDisplay').textContent;
+            navigator.clipboard.writeText(key).then(() => {
+                const btn = event.target;
+                btn.textContent = '✅ Copied!';
+                setTimeout(() => {
+                    btn.textContent = '📋 Copy Key';
+                }, 2000);
+            });
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('purchaseModal').style.display = 'none';
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
